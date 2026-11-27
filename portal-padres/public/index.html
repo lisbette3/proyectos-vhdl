@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inscripción al Curso de Pre-Nivelación | Portal de Padres de Familia</title>
+  <meta name="description" content="Formulario de inscripción al curso de pre-nivelación para estudiantes nuevos.">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="cabecera__contenido">
+      <div class="marca">
+        <span class="marca__sello" aria-hidden="true">CP</span>
+        <div>
+          <p class="marca__etiqueta">Portal de Padres de Familia</p>
+          <p class="marca__nombre">Colegio &middot; Pre-Nivelación</p>
+        </div>
+      </div>
+      <a class="cabecera__enlace" href="/admin">Acceso administrativo</a>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section class="portada">
+      <p class="portada__etiqueta">Estudiantes nuevos</p>
+      <h1>Inscripción al Curso de Pre-Nivelación</h1>
+      <p class="portada__texto">
+        Padres y acudientes: complete el formulario con los datos del estudiante,
+        del acudiente y del colegio de procedencia. Al finalizar recibirá un
+        número de radicado para hacer seguimiento.
+      </p>
+    </section>
+
+    <form id="formulario" class="formulario" novalidate>
+      <!-- 1. Datos del estudiante -->
+      <fieldset class="tarjeta">
+        <legend class="tarjeta__titulo">
+          <span class="paso">1</span> Datos del estudiante
+        </legend>
+
+        <div class="rejilla">
+          <div class="campo campo--ancho">
+            <label for="estudiante-nombres">Nombres y apellidos <span class="requerido">*</span></label>
+            <input id="estudiante-nombres" name="estudiante.nombres" type="text" required autocomplete="name" placeholder="Ej.: Ana María Pérez Gómez">
+          </div>
+
+          <div class="campo">
+            <label for="estudiante-documento">Documento de identidad</label>
+            <input id="estudiante-documento" name="estudiante.documento" type="text" placeholder="Registro civil o tarjeta de identidad">
+          </div>
+
+          <div class="campo">
+            <label for="estudiante-fecha">Fecha de nacimiento <span class="requerido">*</span></label>
+            <input id="estudiante-fecha" name="estudiante.fechaNacimiento" type="date" required>
+          </div>
+
+          <div class="campo">
+            <label for="estudiante-grado">Grado al que ingresa <span class="requerido">*</span></label>
+            <select id="estudiante-grado" name="estudiante.grado" required>
+              <option value="">Seleccione un grado</option>
+              <option>Pre-jardín</option>
+              <option>Jardín</option>
+              <option>Transición</option>
+              <option>Primero</option>
+              <option>Segundo</option>
+              <option>Tercero</option>
+              <option>Cuarto</option>
+              <option>Quinto</option>
+              <option>Sexto</option>
+              <option>Séptimo</option>
+              <option>Octavo</option>
+              <option>Noveno</option>
+              <option>Décimo</option>
+              <option>Undécimo</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="estudiante-jornada">Jornada</label>
+            <select id="estudiante-jornada" name="estudiante.jornada">
+              <option value="">Seleccione una jornada</option>
+              <option>Mañana</option>
+              <option>Tarde</option>
+              <option>Única</option>
+            </select>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- 2. Datos del acudiente -->
+      <fieldset class="tarjeta">
+        <legend class="tarjeta__titulo">
+          <span class="paso">2</span> Datos del padre, madre o acudiente
+        </legend>
+
+        <div class="rejilla">
+          <div class="campo campo--ancho">
+            <label for="acudiente-nombre">Nombre completo <span class="requerido">*</span></label>
+            <input id="acudiente-nombre" name="acudiente.nombre" type="text" required autocomplete="name" placeholder="Ej.: Carlos Pérez">
+          </div>
+
+          <div class="campo">
+            <label for="acudiente-parentesco">Parentesco</label>
+            <select id="acudiente-parentesco" name="acudiente.parentesco">
+              <option value="">Seleccione</option>
+              <option>Madre</option>
+              <option>Padre</option>
+              <option>Abuelo(a)</option>
+              <option>Tío(a)</option>
+              <option>Otro acudiente</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="acudiente-telefono">Teléfono de contacto <span class="requerido">*</span></label>
+            <input id="acudiente-telefono" name="acudiente.telefono" type="tel" required autocomplete="tel" placeholder="Ej.: 099 123 4567">
+          </div>
+
+          <div class="campo">
+            <label for="acudiente-correo">Correo electrónico</label>
+            <input id="acudiente-correo" name="acudiente.correo" type="email" autocomplete="email" placeholder="nombre@correo.com">
+          </div>
+
+          <div class="campo">
+            <label for="acudiente-direccion">Dirección de residencia</label>
+            <input id="acudiente-direccion" name="acudiente.direccion" type="text" placeholder="Calle, número, ciudad">
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- 3. Colegio de procedencia -->
+      <fieldset class="tarjeta">
+        <legend class="tarjeta__titulo">
+          <span class="paso">3</span> Colegio de procedencia
+        </legend>
+
+        <div class="rejilla">
+          <div class="campo campo--ancho">
+            <label for="procedencia-colegio">Nombre del colegio de donde viene</label>
+            <input id="procedencia-colegio" name="procedencia.colegio" type="text" placeholder="Ej.: Unidad Educativa San José">
+          </div>
+
+          <div class="campo">
+            <label for="procedencia-ciudad">Ciudad</label>
+            <input id="procedencia-ciudad" name="procedencia.ciudad" type="text" placeholder="Ej.: Quito">
+          </div>
+
+          <div class="campo">
+            <label for="procedencia-grado">Último grado cursado</label>
+            <input id="procedencia-grado" name="procedencia.ultimoGrado" type="text" placeholder="Ej.: Sexto">
+          </div>
+
+          <div class="campo campo--ancho">
+            <label for="observaciones">Observaciones</label>
+            <textarea id="observaciones" name="observaciones" rows="3" placeholder="Información adicional que el colegio deba conocer"></textarea>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="tarjeta tarjeta--autorizacion">
+        <label class="casilla">
+          <input id="autorizacion" name="autorizacion" type="checkbox" required>
+          <span>
+            Autorizo al colegio el tratamiento de los datos aquí registrados para el
+            proceso de inscripción y matrícula del estudiante. <span class="requerido">*</span>
+          </span>
+        </label>
+
+        <p id="mensaje" class="mensaje" role="alert" hidden></p>
+
+        <button type="submit" class="boton" id="boton-enviar">Enviar inscripción</button>
+      </div>
+    </form>
+
+    <section id="confirmacion" class="tarjeta confirmacion" hidden>
+      <span class="confirmacion__icono" aria-hidden="true">&#10003;</span>
+      <h2>Inscripción recibida</h2>
+      <p>El colegio revisará los datos y se comunicará con usted al teléfono registrado.</p>
+      <p class="confirmacion__radicado">Radicado: <strong id="radicado"></strong></p>
+      <button type="button" class="boton boton--secundario" id="otra">Registrar otro estudiante</button>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>Portal de Padres de Familia &middot; Curso de Pre-Nivelación</p>
+    <p>¿Problemas con el formulario? Comuníquese con secretaría académica del colegio.</p>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

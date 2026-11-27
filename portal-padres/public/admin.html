@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel administrativo | Pre-Nivelación</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="cabecera__contenido">
+      <div class="marca">
+        <span class="marca__sello" aria-hidden="true">CP</span>
+        <div>
+          <p class="marca__etiqueta">Panel administrativo</p>
+          <p class="marca__nombre">Inscripciones &middot; Pre-Nivelación</p>
+        </div>
+      </div>
+      <a class="cabecera__enlace" href="/">Ir al formulario de padres</a>
+    </div>
+  </header>
+
+  <main class="contenedor contenedor--ancho">
+    <section id="acceso" class="tarjeta acceso">
+      <h1>Acceso administrativo</h1>
+      <p>Ingrese la clave del colegio para consultar las inscripciones de estudiantes nuevos.</p>
+      <form id="formulario-clave" class="acceso__formulario">
+        <label for="clave">Clave</label>
+        <input id="clave" type="password" autocomplete="current-password" required>
+        <button type="submit" class="boton">Ingresar</button>
+      </form>
+      <p id="error-clave" class="mensaje" role="alert" hidden></p>
+    </section>
+
+    <section id="panel" hidden>
+      <div class="panel__encabezado">
+        <div>
+          <h1>Inscripciones recibidas</h1>
+          <p id="resumen" class="panel__resumen"></p>
+        </div>
+        <div class="panel__acciones">
+          <input id="busqueda" type="search" placeholder="Buscar estudiante, acudiente o colegio" aria-label="Buscar">
+          <button type="button" class="boton boton--secundario" id="exportar">Descargar CSV</button>
+          <button type="button" class="boton boton--secundario" id="salir">Salir</button>
+        </div>
+      </div>
+
+      <p id="error-panel" class="mensaje" role="alert" hidden></p>
+
+      <div class="tabla-contenedor">
+        <table class="tabla">
+          <thead>
+            <tr>
+              <th>Radicado</th>
+              <th>Fecha</th>
+              <th>Estudiante</th>
+              <th>Documento</th>
+              <th>Grado</th>
+              <th>Acudiente</th>
+              <th>Teléfono</th>
+              <th>Correo</th>
+              <th>Colegio de procedencia</th>
+              <th>Observaciones</th>
+              <th aria-label="Acciones"></th>
+            </tr>
+          </thead>
+          <tbody id="cuerpo-tabla"></tbody>
+        </table>
+      </div>
+
+      <p id="vacio" class="vacio" hidden>No hay inscripciones registradas todavía.</p>
+    </section>
+  </main>
+
+  <script src="/admin.js"></script>
+</body>
+</html>
